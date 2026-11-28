@@ -4,6 +4,8 @@ use App\Http\Controllers\SapaController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
+
 
 Route::get('/', function () {
     return view('pages.beranda');
@@ -29,3 +31,4 @@ Route::get('/product/{id}', [ProductController::class, 'showProduct'])->name('pr
 Route::get('/product/{id}/edit', [ProductController::class, 'editProduct'])->name('products.edit');
 Route::put('/product/{id}', [ProductController::class, 'updateProduct'])->name('products.update');
 Route::delete('/product/{id}', [ProductController::class, 'destroyProduct'])->name('products.destroy');
+Route::resource('/category', CategoryController::class);

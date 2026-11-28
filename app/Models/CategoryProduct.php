@@ -2,14 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CategoryProduct extends Model
 {
-    //inisialisasi tabel catogory_products
-    protected $table = 'category_products';
+    use HasFactory;
 
+    // Inisialisasi nama tabel pada database
+    protected $table = 'category_product';
+
+    // Inisialisasi primary key tabel
     protected $primaryKey = 'id_category';
 
+    // Kolom yang tidak boleh diisi secara massal (mass assignment)
     protected $guarded = ['id_category'];
 }

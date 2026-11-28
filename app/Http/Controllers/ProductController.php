@@ -26,7 +26,7 @@ class ProductController extends Controller
         return view('pages.product.addProduct');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function storeProduct(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'name_product'        => ['required', 'string', 'min:4', 'max:20'],
@@ -59,7 +59,7 @@ class ProductController extends Controller
             ->with('message', 'Data Berhasil Ditambahkan');
     }
 
-    public function show(int $id): View
+    public function showProduct(int $id): View
     {
         $product = Product::findOrFail($id);
 
@@ -68,7 +68,7 @@ class ProductController extends Controller
         ]);
     }
 
-    public function edit(int $id): View
+    public function editProduct(int $id): View
     {
         $updated_produk = Product::findOrFail($id);
 
@@ -77,7 +77,7 @@ class ProductController extends Controller
         ]);
     }
 
-    public function update(Request $request, int $id): RedirectResponse
+    public function updateProduct(Request $request, int $id): RedirectResponse
     {
         $validated = $request->validate([
             'name_product'        => ['required', 'string', 'min:4', 'max:20'],
@@ -111,7 +111,7 @@ class ProductController extends Controller
             ->with('message', 'Data Berhasil Diperbarui');
     }
 
-    public function destroy(int $id): RedirectResponse
+    public function destroyProduct(int $id): RedirectResponse
     {
         $product = Product::findOrFail($id);
         $product->delete();
