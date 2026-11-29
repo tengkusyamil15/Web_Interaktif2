@@ -4,6 +4,8 @@
     <h1>Daftar Kategori</h1>
     <hr>
 
+    <a href="{{ route('category.create') }}" class="btn btn-primary mb-3">Tambah Data</a>
+
     @if (session('message'))
         <div class="alert alert-success">{{ session('message') }}</div>
     @endif
@@ -32,8 +34,13 @@
                             <td>{{ $item->category_name }}</td>
                             <td>{{ $item->description }}</td>
                             <td>
-                                <button type="button" class="btn btn-warning">Edit</button>
-                                <button type="button" class="btn btn-danger">Hapus</button>
+                                <a href="{{ route('category.edit', $item) }}" class="btn btn-warning">Edit</a>
+                                <form action="{{ route('category.destroy', $item) }}" method="POST" class="d-inline"
+                                    onsubmit="return confirm('KONFIRMASI ULANG !!! Apakah Anda yakin ingin menghapus kategori ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @empty

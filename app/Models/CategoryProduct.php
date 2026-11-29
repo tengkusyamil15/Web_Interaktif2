@@ -16,5 +16,8 @@ class CategoryProduct extends Model
     protected $primaryKey = 'id_category';
 
     // Kolom yang tidak boleh diisi secara massal (mass assignment)
-    protected $guarded = ['id_category'];
+    protected $fillable = [
+        'category_name',
+        'description',
+    ];
 }
