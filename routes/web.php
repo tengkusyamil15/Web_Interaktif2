@@ -17,8 +17,7 @@ Route::get('/sapa', [SapaController::class, 'index']);
 
 Route::get('/about', function () {
     return view ('pages.about', [
-        'Nama' => 'Tengku',
-        'Nim' => '707082400138',
+        'Nama' => 'Kelompok 5',
         'Prodi' => 'Design Creative Multimedia',
         'Kelas' => 'D4SM-48-05'
     ]);
