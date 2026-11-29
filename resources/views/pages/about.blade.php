@@ -16,12 +16,9 @@
                             <td>: {{ $Nama }}</td>
                         </tr>
                         <tr>
-                            <th width="30%" class="text-muted">NIM</th>
-                            <td>: {{ $Nim }}</td>
-                        </tr>
-                        <tr>
                             <th width="30%" class="text-muted">Prodi</th>
                             <td>: {{ $Prodi }}</td>
+                        </tr>
                         <tr>
                             <th width="30%" class="text-muted">Kelas</th>
                             <td>: {{ $Kelas }}</td>
