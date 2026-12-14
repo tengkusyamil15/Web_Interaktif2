@@ -1,9 +1,8 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\ProductApiController;
 use App\Http\Controllers\Api\CategoryApiController;
+use App\Http\Controllers\Api\ProductApiController;
+use Illuminate\Support\Facades\Route;
 
 // 1. Endpoint sederhana untuk memastikan REST API berjalan
 Route::get('/test', function () {
@@ -14,9 +13,9 @@ Route::get('/test', function () {
 });
 
 // 2. Endpoint REST API Produk (Tabel products - Model Product)
-Route::get('/products', [ProductApiController::class, 'index'])->name('api.products.index');
-Route::get('/products/{id}', [ProductApiController::class, 'show'])->name('api.products.show');
+Route::apiResource('products', ProductApiController::class)
+    ->names('api.products');
 
 // 3. Endpoint REST API Kategori Produk (Tabel category_product - Model CategoryProduct)
-Route::get('/categories', [CategoryApiController::class, 'index'])->name('api.categories.index');
-Route::get('/categories/{id}', [CategoryApiController::class, 'show'])->name('api.categories.show');
+Route::apiResource('categories', CategoryApiController::class)
+    ->names('api.categories');
